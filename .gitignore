@@ -1,0 +1,15 @@
+# Instaladores grandes vão como Release asset (limite de 100 MB por arquivo no git).
+*.exe
+*.zip
+*.7z
+*.msi
+
+# Backups e artefatos locais
+*.prebrand
+_installer/
+_dist/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

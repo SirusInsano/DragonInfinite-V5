@@ -1,0 +1,135 @@
+================================================================
+  DragonInfinite V5  -  como instalar
+================================================================
+
+Versao   : 5.0.0
+Arquivo  : DragonInfinite-V5-Setup.exe  (328.4 MB)
+SHA-256  : D97C7E5BFDC1FE34BF8BB92A2F3D64DDD2B37145D0E2673DD6E5F602602B270C
+
+
+------------------------------------------------------------
+ PASSO 1 - Copie o arquivo para o seu computador
+------------------------------------------------------------
+
+Nao rode direto de dentro do WhatsApp, Telegram, Google Drive
+ou do ZIP. Copie primeiro para uma pasta sua (Downloads, por
+exemplo) e rode de la.
+
+
+------------------------------------------------------------
+ PASSO 2 - Abra o instalador
+------------------------------------------------------------
+
+De duplo clique em:
+
+    DragonInfinite-V5-Setup.exe
+
+Vai aparecer a tela azul do Windows dizendo:
+
+    "O Windows protegeu o seu PC"
+
+Isso e o SmartScreen. Ele aparece para QUALQUER programa que
+nao pagou uma assinatura digital (que custa mais de mil reais
+por ano). NAO significa que tem virus.
+
+Para continuar:
+
+    1. Clique em "Mais informacoes"
+    2. Clique em "Executar assim mesmo"
+
+Se preferir nao arriscar, confira o SHA-256 do arquivo antes
+(veja a secao VERIFICAR no fim deste texto).
+
+
+------------------------------------------------------------
+ PASSO 3 - Espere a barra de progresso
+------------------------------------------------------------
+
+Sao cerca de 344 MB, leva de 5 a 30 segundos dependendo do
+computador. Ele instala so para o seu usuario, entao NAO pede
+senha de administrador.
+
+No fim, o DragonInfinite abre sozinho. O primeiro uso tambem
+prepara o motor interno (uns 2 a 3 segundos a mais).
+
+
+------------------------------------------------------------
+ ONDE AS COISAS FICAM
+------------------------------------------------------------
+
+Programa:
+    %LOCALAPPDATA%\Programs\DragonInfinite V5
+
+Atalhos:
+    Area de Trabalho  e  Menu Iniciar
+
+Motor interno (criado no primeiro uso):
+    %LOCALAPPDATA%\DragonInfinite V5
+
+Configuracoes e sessoes:
+    %APPDATA%\ai.larpcode.desktop.dev
+
+
+------------------------------------------------------------
+ REQUISITOS
+------------------------------------------------------------
+
+- Windows 10 ou 11, 64 bits
+- Microsoft Edge WebView2 Runtime
+  (o Windows 11 ja vem com ele; no Windows 10 quase sempre.
+   Se o programa instalar mas nao abrir, e isso que falta:
+   https://go.microsoft.com/fwlink/p/?LinkId=2124703)
+- Cerca de 650 MB livres em disco
+- O instalador avisa caso o WebView2 esteja faltando
+
+
+------------------------------------------------------------
+ SE O ANTIVIRUS RECLAMAR
+------------------------------------------------------------
+
+Alguns antivirus (Avast, Kaspersky, Windows Defender em modo
+agressivo) podem marcar o arquivo. Motivos comuns:
+
+- o executavel nao tem assinatura digital
+- ele se auto-extrai (o motor vem embutido no proprio .exe)
+
+Se voce confia em quem te mandou, adicione a excecao. Se nao
+confia, nao instale - isso vale para qualquer programa.
+
+
+------------------------------------------------------------
+ DESINSTALAR
+------------------------------------------------------------
+
+Menu Iniciar > "DragonInfinite V5" > "Desinstalar", ou:
+
+    Configuracoes > Aplicativos > Aplicativos instalados
+    > DragonInfinite V5 > Desinstalar
+
+Remove programa, atalhos, registro e a entrada do PATH.
+As suas conversas e configuracoes ficam preservadas.
+
+
+------------------------------------------------------------
+ VERIFICAR QUE O ARQUIVO NAO FOI ALTERADO
+------------------------------------------------------------
+
+O SHA-256 abaixo e a "impressao digital" do arquivo. Se o
+arquivo chegar corrompido ou modificado no caminho, o hash
+muda.
+
+Como conferir no Windows (sem instalar nada):
+
+    1. Abra o Prompt de Comando (tecla Windows, digite cmd)
+    2. Digite:
+
+       certutil -hashfile "DragonInfinite-V5-Setup.exe" SHA256
+
+    3. Compare a linha que aparecer com:
+
+       D97C7E5BFDC1FE34BF8BB92A2F3D64DDD2B37145D0E2673DD6E5F602602B270C
+
+Se for igual, o arquivo esta intacto.
+
+
+===============================================================
