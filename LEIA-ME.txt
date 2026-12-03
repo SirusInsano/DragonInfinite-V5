@@ -3,8 +3,8 @@
 ================================================================
 
 Versao   : 5.0.0
-Arquivo  : DragonInfinite-V5-Setup.exe  (332.5 MB)
-SHA-256  : 7111D37A1BD44E8111FE62AFED43CA39F2F03F3F3F9E7CABF11947AA13BFC2EC
+Arquivo  : DragonInfinite-V5-Setup.exe  (335.9 MB)
+SHA-256  : 99B4A135B65D4C9AE735DBE5E896F9DD3B3913C3E88612BB75450D29CB90FC01
 
 
 ------------------------------------------------------------
@@ -42,12 +42,20 @@ Se preferir nao arriscar, confira o SHA-256 do arquivo antes
 
 
 ------------------------------------------------------------
- PASSO 3 - Espere a barra de progresso
+ PASSO 3 - Escolha a pasta (opcional) e clique em Instalar
 ------------------------------------------------------------
 
-Sao cerca de 344 MB, leva de 5 a 30 segundos dependendo do
-computador. Ele instala so para o seu usuario, entao NAO pede
-senha de administrador.
+A janela ja mostra o caminho sugerido:
+
+    C:\Users\<seu usuario>\AppData\Local\Programs\DragonInfinite V5
+
+Se quiser instalar em outro lugar (outro disco, por exemplo),
+clique em "Alterar..." e escolha a pasta. Tambem da para
+digitar o caminho direto na caixa.
+
+Depois clique em "Instalar". Sao cerca de 352 MB, leva de 5 a
+40 segundos dependendo do computador. Ele instala so para o seu
+usuario, entao NAO pede senha de administrador.
 
 No fim, o DragonInfinite abre sozinho. O primeiro uso tambem
 prepara o motor interno (uns 2 a 3 segundos a mais).
@@ -79,7 +87,7 @@ Configuracoes e sessoes:
   (o Windows 11 ja vem com ele; no Windows 10 quase sempre.
    Se o programa instalar mas nao abrir, e isso que falta:
    https://go.microsoft.com/fwlink/p/?LinkId=2124703)
-- Cerca de 650 MB livres em disco
+- Cerca de 700 MB livres em disco
 - O instalador avisa caso o WebView2 esteja faltando
 
 
@@ -127,7 +135,7 @@ Como conferir no Windows (sem instalar nada):
 
     3. Compare a linha que aparecer com:
 
-       7111D37A1BD44E8111FE62AFED43CA39F2F03F3F3F9E7CABF11947AA13BFC2EC
+       99B4A135B65D4C9AE735DBE5E896F9DD3B3913C3E88612BB75450D29CB90FC01
 
 Se for igual, o arquivo esta intacto.
 
