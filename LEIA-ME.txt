@@ -3,8 +3,8 @@
 ================================================================
 
 Versao   : 5.0.0
-Arquivo  : DragonInfinite-V5-Setup.exe  (328.4 MB)
-SHA-256  : D97C7E5BFDC1FE34BF8BB92A2F3D64DDD2B37145D0E2673DD6E5F602602B270C
+Arquivo  : DragonInfinite-V5-Setup.exe  (328.7 MB)
+SHA-256  : 32D170DC5D207E5493989037067AEE47110574256EF4DDFAE614A486BA5900B6
 
 
 ------------------------------------------------------------
@@ -127,7 +127,7 @@ Como conferir no Windows (sem instalar nada):
 
     3. Compare a linha que aparecer com:
 
-       D97C7E5BFDC1FE34BF8BB92A2F3D64DDD2B37145D0E2673DD6E5F602602B270C
+       32D170DC5D207E5493989037067AEE47110574256EF4DDFAE614A486BA5900B6
 
 Se for igual, o arquivo esta intacto.
 
