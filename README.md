@@ -1,15 +1,15 @@
 # DragonInfinite V5
 
-Aplicativo desktop para Windows com agente de IA, motor local e interface própria.
+Aplicativo desktop para Windows com agente de IA, motor local e interface propria.
 
-Este repositório distribui **apenas os pacotes de instalação**. O código-fonte
-não é publicado aqui.
+Este repositorio distribui **apenas os pacotes de instalacao**. O codigo-fonte
+nao e publicado aqui.
 
 ---
 
 ## Baixar
 
-Vá em **[Releases](../../releases/latest)** e pegue o arquivo mais recente:
+Va em **[Releases](../../releases/latest)** e pegue o arquivo mais recente:
 
 ```
 DragonInfinite-V5-Setup.exe
@@ -18,39 +18,38 @@ DragonInfinite-V5-Setup.exe
 Ou baixe direto pela linha de comando:
 
 ```powershell
-gh release download --repo SirusInsano/DragonInfinite-V5 --pattern "*.exe"
+gh release download --repo SirusInsano/DragonInfinite-V5 --pattern "DragonInfinite-V5-Setup.exe"
 ```
+
+> O instalador nao e publicado como asset por enquanto (o arquivo e grande para o
+> limite de upload por navegador da release). Pegue o `DragonInfinite-V5-Setup.exe`
+> diretamente neste diretorio/release interno ou com quem distribuiu o build.
 
 ---
 
 ## Instalar
 
-1. Copie o `DragonInfinite-V5-Setup.exe` para uma pasta sua (Downloads serve).
-   Não rode de dentro de um ZIP ou de um app de mensagens.
-2. Dê duplo clique.
-3. O Windows vai mostrar **"O Windows protegeu o seu PC"** — isso é o SmartScreen,
-   que aparece para qualquer programa sem assinatura digital paga. Clique em
-   **Mais informações → Executar assim mesmo**.
-4. Espere a barra de progresso. Instala **por usuário**, sem pedir senha de
-   administrador.
+1. Baixe o `DragonInfinite-V5-Setup.exe`
+2. Execute o instalador
+3. Siga o assistente (escolha a pasta e se quer atalho na area de trabalho)
+4. Abra pelo atalho **DragonInfinite V5** no Menu Iniciar
 
-No fim, o aplicativo abre sozinho.
+O app fica instalado em:
 
-### Onde as coisas ficam
+```
+%LOCALAPPDATA%\DragonInfinite V5
+```
 
-| O quê | Caminho |
-|---|---|
-| Programa | `%LOCALAPPDATA%\Programs\DragonInfinite V5` |
-| Atalhos | Área de Trabalho e Menu Iniciar |
-| Dados do motor | `%LOCALAPPDATA%\DragonInfinite V5` |
-| Configurações e sessões | `%APPDATA%\ai.larpcode.desktop.dev` |
+O desinstalador fica no Menu Iniciar (DragonInfinite V5 > Desinstalar) e tambem
+em Configuracoes > Aplicativos.
 
-### Requisitos
+---
 
-- Windows 10 ou 11, 64 bits
-- Microsoft Edge WebView2 Runtime — já vem no Windows 11; no Windows 10 quase
-  sempre. Se o programa instalar mas não abrir, é isso que falta:
-  <https://go.microsoft.com/fwlink/p/?LinkId=2124703>
+## Requisitos
+
+- Windows 10/11 64-bit
+- WebView2 Runtime (o Windows 11 ja vem com ele). Se a janela do app nao abrir,
+  instale: <https://go.microsoft.com/fwlink/p/?LinkId=2124703>
 - Cerca de 650 MB livres em disco
 
 O instalador verifica o WebView2 antes e avisa caso esteja faltando.
@@ -59,46 +58,51 @@ O instalador verifica o WebView2 antes e avisa caso esteja faltando.
 
 ## Verificar o download
 
-Cada release publica o SHA-256 do instalador. Para conferir no Windows, sem
-instalar nada:
+Depois de baixar, confira o SHA-256 do instalador:
 
 ```powershell
-certutil -hashfile DragonInfinite-V5-Setup.exe SHA256
+Get-FileHash .\DragonInfinite-V5-Setup.exe -Algorithm SHA256
 ```
 
-Compare a saída com o hash da página da release. Se bater, o arquivo está
-intacto e não foi alterado no caminho.
+Compare com o valor publicado em `DragonInfinite-V5-Setup.exe.sha256` nesta pasta.
 
 ---
 
-## Desinstalar
+## Performance (PC fraco / 4GB RAM / HDD)
 
-**Menu Iniciar → DragonInfinite V5 → Desinstalar**
+O repo agora inclui uma pasta `perf/` com launchers e tuning para rodar o Dragon com menos pressao de RAM/CPU/disco.
 
-Ou: **Configurações → Aplicativos → Aplicativos instalados → DragonInfinite V5**.
+Arquivos:
 
-Remove programa, atalhos, registro e a entrada do `PATH`. Suas conversas e
-configurações ficam preservadas.
+- `perf/dragon.cmd` - launcher balanced (padrao, recomendado)
+- `perf/dragon-lowmem.cmd` - modo baixo consumo (heap menor)
+- `perf/dragon-maxperf.cmd` - modo com mais folga de heap
+- `perf/optimize-dragon-v5.ps1` - aplica tuning no Windows (env vars de usuario + limpeza de cache segura)
+- `perf/dragon.performance.opencode.jsonc` - overlay de config com `formatter/lsp/file watcher` desligados
 
----
+### Uso rapido
 
-## Aviso sobre antivírus
+Copie a pasta `perf/` para o diretorio onde esta o seu `dragon.cmd` (ou onde voce instalou o Dragon) e execute:
 
-O executável não tem assinatura digital, e o instalador carrega o motor embutido
-dentro do próprio `.exe` (é por isso que ele tem 328 MB). Essas duas
-características, sozinhas, às vezes bastam para um antivírus heurístico marcar o
-arquivo.
+```powershell
+# modo recomendado
+.\perf\dragon.cmd
 
-Se confia em quem te passou, adicione a exceção. Se não confia, **não instale** —
-esse conselho vale para qualquer programa, assinado ou não.
+# pouca RAM
+.\perf\dragon-lowmem.cmd
 
----
+# aplicar tuning no Windows (uma vez; abre nova sessao depois)
+powershell -ExecutionPolicy Bypass -File .\perf\optimize-dragon-v5.ps1
+```
 
-## Opções do instalador
+O launcher seta, por sessao (sem envenenar o sistema inteiro):
 
-| Opção | Efeito |
-|---|---|
-| duplo clique | janela com barra de progresso |
-| `/S` | silencioso |
-| `/S /SEMABRIR` | silencioso, sem abrir o app no fim |
-| `/DIR=D:\Caminho` | pasta de instalação alternativa |
+- `NODE_OPTIONS` com `--max-old-space-size` por modo + GC agressivo
+- `UV_THREADPOOL_SIZE` reduzido (menos threads em CPU de 2 nucleos)
+- `OPENCODE_DISABLE_FILETIME_CHECK/EXPERIMENTAL_FILEWATCHER/EXPERIMENTAL_ICON_DISCOVERY`
+- XDG/cache/tmp/log apontando para `%APPDATA%\DragonInfiniteV5\xdg`
+- usa o engine local em `%LOCALAPPDATA%\DragonInfinite V5\engine\opencode-cli.exe`
+
+### O que NAO entra aqui
+
+Os mods de codigo-fonte do core Electron/Node (cache/router/hardware/metrics/providers) nao sao aplicaveis ao Dragon porque o Dragon e um binario Rust/Tauri. Esta pasta `perf/` e a parte portavel que melhora o runtime real do Dragon.

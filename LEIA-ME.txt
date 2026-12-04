@@ -141,3 +141,31 @@ Se for igual, o arquivo esta intacto.
 
 
 ===============================================================
+
+------------------------------------------------------------
+ PERFORMANCE (PC FRACO / 4GB RAM / HDD)
+------------------------------------------------------------
+
+Esta versao do repo inclui a pasta perf\ com launchers e tuning:
+
+  perf\dragon.cmd                 -> modo balanced (recomendado)
+  perf\dragon-lowmem.cmd          -> pouca RAM (heap menor)
+  perf\dragon-maxperf.cmd         -> mais folga de heap
+  perf\optimize-dragon-v5.ps1    -> aplica tuning no Windows (1x)
+  perf\dragon.performance.opencode.jsonc -> overlay de config (sem formatter/lsp/watcher)
+
+Como usar:
+  1. Copie a pasta perf\ para a pasta onde esta o seu dragon.cmd
+  2. Rode perf\dragon.cmd (ou dragon-lowmem.cmd)
+  3. (Opcional, 1x) rode:
+       powershell -ExecutionPolicy Bypass -File .\perf\optimize-dragon-v5.ps1
+
+O launcher ajusta por sessao (nao muda o sistema inteiro):
+  - NODE_OPTIONS (heap/GC) por modo
+  - UV_THREADPOOL_SIZE menor (melhor para 2 nucleos)
+  - desliga filetime check / file watcher experimental / icon discovery
+  - XDG/cache/tmp/log em %APPDATA%\DragonInfiniteV5\xdg
+  - usa o engine local em %LOCALAPPDATA%\DragonInfinite V5\engine\opencode-cli.exe
+
+Obs: os mods de codigo do core Electron/Node do Gambiarra V5 nao se aplicam
+ao Dragon (binario Rust/Tauri). A pasta perf\ e a parte portavel.
