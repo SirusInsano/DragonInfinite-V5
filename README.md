@@ -21,9 +21,8 @@ Ou baixe direto pela linha de comando:
 gh release download --repo SirusInsano/DragonInfinite-V5 --pattern "DragonInfinite-V5-Setup.exe"
 ```
 
-> O instalador nao e publicado como asset por enquanto (o arquivo e grande para o
-> limite de upload por navegador da release). Pegue o `DragonInfinite-V5-Setup.exe`
-> diretamente neste diretorio/release interno ou com quem distribuiu o build.
+Confira o tamanho e o SHA-256 do arquivo baixado em
+`DragonInfinite-V5-Setup.exe.sha256`, nesta pasta.
 
 ---
 

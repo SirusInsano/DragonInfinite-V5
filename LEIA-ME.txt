@@ -3,8 +3,8 @@
 ================================================================
 
 Versao   : 5.0.0
-Arquivo  : DragonInfinite-V5-Setup.exe  (335.9 MB)
-SHA-256  : 99B4A135B65D4C9AE735DBE5E896F9DD3B3913C3E88612BB75450D29CB90FC01
+Arquivo  : DragonInfinite-V5-Setup.exe  (335.8 MB)
+SHA-256  : 2CE2086B420A617D7836F21DE68DDC5F2BFAB097042142A7AC4F5CF54012C2B0
 
 
 ------------------------------------------------------------
@@ -135,7 +135,7 @@ Como conferir no Windows (sem instalar nada):
 
     3. Compare a linha que aparecer com:
 
-       99B4A135B65D4C9AE735DBE5E896F9DD3B3913C3E88612BB75450D29CB90FC01
+       2CE2086B420A617D7836F21DE68DDC5F2BFAB097042142A7AC4F5CF54012C2B0
 
 Se for igual, o arquivo esta intacto.
 
@@ -167,5 +167,5 @@ O launcher ajusta por sessao (nao muda o sistema inteiro):
   - XDG/cache/tmp/log em %APPDATA%\DragonInfiniteV5\xdg
   - usa o engine local em %LOCALAPPDATA%\DragonInfinite V5\engine\opencode-cli.exe
 
-Obs: os mods de codigo do core Electron/Node do Gambiarra V5 nao se aplicam
+Obs: os mods de codigo do core Electron/Node nao se aplicam
 ao Dragon (binario Rust/Tauri). A pasta perf\ e a parte portavel.
